@@ -16,7 +16,15 @@ namespace LetturaAlberoDFS_con_funzione_ricorsiva
             // Verifichiamo l'esistenza per evitare eccezioni banali
             if (!File.Exists(path))
             {
-                File.WriteAllText(path, "A\n-B\n--C\n---E\n-F\n--G\n---H\n-I");
+                File.WriteAllText(path, @"A
+-B
+--C
+--D
+---E
+-F
+--G
+---H
+-I");
             }
 
             string[] righe = File.ReadAllLines(path);
@@ -87,7 +95,7 @@ namespace LetturaAlberoDFS_con_funzione_ricorsiva
 
         static void StampaDFS(TreeNode n, int liv)
         {
-            // Indentazione manuale senza LINQ
+            // Indentazione manuale
             string spazio = "";
             for (int i = 0; i < liv; i++) spazio += "   ";
 
